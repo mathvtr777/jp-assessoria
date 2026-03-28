@@ -123,7 +123,7 @@ export default function Pricing() {
         {/* Personal Trainer Special Section */}
         <div className="mb-24">
           <div className="bg-surface rounded-[3.5rem] border border-white/5 overflow-hidden flex flex-col lg:flex-row shadow-2xl">
-            <div className="lg:w-1/2 p-12 flex flex-col justify-center">
+            <div className="w-full p-12 md:p-16 flex flex-col justify-center items-center text-center">
               <div className="flex items-center gap-2 mb-6 text-accent">
                 <MapPin size={24} />
                 <span className="font-mono text-xs uppercase tracking-widest font-bold">Atendimento Presencial</span>
@@ -131,11 +131,11 @@ export default function Pricing() {
               <h3 className="font-heading text-4xl md:text-6xl text-white mb-6 leading-none">
                 PERSONAL <span className="text-primary">TRAINER</span>
               </h3>
-              <p className="font-body text-textMuted text-lg mb-8 leading-relaxed max-w-md">
+              <p className="font-body text-textMuted text-lg mb-10 leading-relaxed max-w-xl mx-auto">
                 Experiência exclusiva com acompanhamento presencial para quem busca o máximo de performance e correção técnica em tempo real.
               </p>
               
-              <ul className="space-y-4 mb-10">
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 gap-x-12 mb-12 text-left w-fit mx-auto">
                 {["Atendimento Presencial Individual", "Suporte via WhatsApp", "Treino personalizado", "Plano Nutricional de Brinde", "Atualização Mensal"].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/80">
                     <CheckCircle2 size={20} className="text-primary" />
@@ -153,15 +153,6 @@ export default function Pricing() {
                 Verificar Horários Disponíveis
                 <ChevronRight size={20} />
               </a>
-            </div>
-            
-            <div className="lg:w-1/2 relative min-h-[400px]">
-              <img 
-                src="https://images.unsplash.com/photo-1541534741688-6078c64b52d2?q=80&w=2670&auto=format&fit=crop" 
-                alt="Personal training session" 
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r lg:bg-gradient-to-l from-transparent to-surface pointer-events-none" />
             </div>
           </div>
         </div>

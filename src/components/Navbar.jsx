@@ -20,7 +20,7 @@ export default function Navbar() {
       `}>
         {/* Logo */}
         <div className="flex items-center">
-          <span className="font-heading text-xl tracking-wider text-white">JP<span className="text-primary">ASSESSORIA</span></span>
+          <img src="/logojp.png" alt="JP Assessoria" className="h-10 md:h-14 w-auto object-contain" />
         </div>
 
         {/* Links (Desktop) */}

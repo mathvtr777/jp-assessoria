@@ -12,25 +12,20 @@ export default function Protocol() {
       const cards = gsap.utils.toArray('.protocol-card');
       
       cards.forEach((card, i) => {
-        if (i === cards.length - 1) return; // Last card doesn't need to pin
+        if (i === cards.length - 1) return; // Last card doesn't scale down
 
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top top",
-          pin: true,
-          pinSpacing: false,
-          endTrigger: container.current,
-          end: "bottom bottom",
-          scrub: true,
-          onUpdate: (self) => {
-            // Scale and blur effect on previous card
-            gsap.to(card, {
-              scale: 0.95 - (self.progress * 0.05),
-              filter: `blur(${self.progress * 10}px)`,
-              opacity: 1 - (self.progress * 0.5),
-              duration: 0.1,
-              overwrite: 'auto'
-            });
+        const nextCard = cards[i + 1];
+
+        // Extremely optimized stacking animation mapping directly to scroll
+        gsap.to(card, {
+          scale: 0.95,
+          opacity: 0.3,
+          ease: "none",
+          scrollTrigger: {
+            trigger: nextCard,
+            start: "top bottom", // triggers when the next card starts pushing up
+            end: "top top",      // finishes when the next card covers it
+            scrub: true,
           }
         });
       });
@@ -130,7 +125,8 @@ export default function Protocol() {
       {protocols.map((step, i) => (
         <div 
           key={i} 
-          className="protocol-card min-h-[100dvh] flex items-center justify-center bg-background px-6 py-20 relative"
+          className="protocol-card min-h-[100dvh] w-full flex items-center justify-center bg-background px-6 py-20 sticky top-0 overflow-hidden will-change-transform"
+          style={{ zIndex: i + 1 }}
         >
           <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>

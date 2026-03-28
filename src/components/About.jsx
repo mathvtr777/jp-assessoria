@@ -66,9 +66,9 @@ export default function About() {
           <div className="relative z-10 rounded-[3rem] overflow-hidden border border-white/10 aspect-[4/5] md:aspect-[3/4]">
             <img 
               ref={imageRef}
-              src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=2574&auto=format&fit=crop" 
+              src="/jp.png" 
               alt="João Pinheiro - Personal Trainer" 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           </div>
           {/* Accent Box */}
